@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Represents a student in the system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "cpf": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "birthDate": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "fullName", "cpf", "registrationNumber", "classId", "status", "createdAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Represents a teacher in the system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "cpf": { "type": "string" },
+        "email": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "fullName", "cpf", "email", "status"]
+    },
+    "Occurrence": {
+      "title": "Occurrence",
+      "description": "Represents a disciplinary or pedagogical occurrence.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "dateTime": { "type": "string" },
+        "type": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "teacherId", "dateTime", "type", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of students"
+    },
+    "/teachers/{teacherId}": {
+      "schema": "Teacher",
+      "description": "Collection of teachers"
+    },
+    "/occurrences/{occurrenceId}": {
+      "schema": "Occurrence",
+      "description": "Collection of occurrences"
+    }
+  }
+}

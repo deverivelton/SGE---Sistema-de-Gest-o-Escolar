@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helpers
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // Default: Deny all access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Students
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+    
+    // Teachers
+    match /teachers/{teacherId} {
+      allow read, write: if true;
+    }
+
+    // Classes
+    match /classes/{classId} {
+      allow read, write: if true;
+    }
+
+    // Class Groups
+    match /classGroups/{classGroupId} {
+      allow read, write: if true;
+    }
+
+    // Occurrences
+    match /occurrences/{occurrenceId} {
+      allow read, write: if true;
+    }
+
+    // Resources
+    match /resources/{resourceId} {
+      allow read, write: if true;
+    }
+
+    // Bookings
+    match /bookings/{bookingId} {
+      allow read, write: if true;
+    }
+
+    // Audit Logs
+    match /auditLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // System Settings
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+  }
+}
